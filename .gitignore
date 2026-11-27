@@ -1,0 +1,10 @@
+.idea/
+.vscode/
+node_modules/
+dist/
+*.zip
+*.pem
+.env
+.env.*
+.DS_Store
+Thumbs.db

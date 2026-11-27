@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Language Colors</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-swatch"></span>
+        <h1 class="brand-title">GitHub Language Colors</h1>
+      </div>
+    </header>
+
+    <section class="card stack-list">
+      <div class="row-between">
+        <div>
+          <div class="label-title">Language Color Mode</div>
+          <div class="label-sub">Paint contribution squares by language</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="modeToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row-between">
+        <div>
+          <div class="label-title">Split 2-Language Squares</div>
+          <div class="label-sub">Show 50/50 two-color split on mixed days</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="splitToggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row-between">
+        <div>
+          <div class="label-title">Extended Activity (PRs &amp; Issues)</div>
+          <div class="label-sub">Include PRs, reviews &amp; issues (uses extra API quota)</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="extendedToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <label class="label-title" for="tokenInput">Personal Access Token</label>
+      <p class="label-sub">
+        Enables GraphQL API (5,000 req/hr, full year history, official colors, and private repos with <code>repo</code> scope).
+      </p>
+      <input
+        type="password"
+        id="tokenInput"
+        class="text-input"
+        placeholder="ghp_... or github_pat_..."
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <div class="actions">
+        <button type="button" id="saveTokenBtn" class="btn btn-primary">Save &amp; Verify</button>
+        <button type="button" id="clearTokenBtn" class="btn">Remove</button>
+      </div>
+      <div id="tokenStatus" class="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card row-between">
+      <div>
+        <div class="label-title">Local Cache</div>
+        <div class="label-sub">30-minute storage cache</div>
+      </div>
+      <button type="button" id="clearCacheBtn" class="btn">Clear Cache</button>
+    </section>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

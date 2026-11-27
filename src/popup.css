@@ -1,0 +1,233 @@
+:root {
+  --bg-canvas: #ffffff;
+  --bg-subtle: #f6f8fa;
+  --border-default: #d0d7de;
+  --fg-default: #1f2328;
+  --fg-muted: #656d76;
+  --accent-bg: #1f883d;
+  --accent-hover: #1a7f37;
+  --accent-fg: #ffffff;
+  --btn-bg: #f6f8fa;
+  --btn-hover: #f3f4f6;
+  --status-ok: #1a7f37;
+  --status-err: #d1242f;
+  --toggle-active: #2f81f7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-canvas: #0d1117;
+    --bg-subtle: #161b22;
+    --border-default: #30363d;
+    --fg-default: #e6edf3;
+    --fg-muted: #8b949e;
+    --accent-bg: #238636;
+    --accent-hover: #2ea043;
+    --accent-fg: #ffffff;
+    --btn-bg: #21262d;
+    --btn-hover: #30363d;
+    --status-ok: #3fb950;
+    --status-err: #f85149;
+    --toggle-active: #2f81f7;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 330px;
+  background-color: var(--bg-canvas);
+  color: var(--fg-default);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.popup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 2px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: conic-gradient(#3178c6 0deg 120deg, #f1e05a 120deg 240deg, #e34c26 240deg 360deg);
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.card {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.stack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.divider {
+  height: 1px;
+  background-color: var(--border-default);
+  opacity: 0.65;
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.label-title {
+  display: block;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.label-sub {
+  margin: 2px 0 0;
+  color: var(--fg-muted);
+  font-size: 11px;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+}
+
+.text-input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-canvas);
+  color: var(--fg-default);
+  font-size: 12px;
+}
+
+.text-input:focus {
+  outline: 2px solid var(--toggle-active);
+  outline-offset: -1px;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.btn {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-default);
+  background-color: var(--btn-bg);
+  color: var(--fg-default);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: var(--btn-hover);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.btn-primary {
+  background-color: var(--accent-bg);
+  border-color: transparent;
+  color: var(--accent-fg);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.status {
+  margin-top: 6px;
+  font-size: 11px;
+  min-height: 15px;
+  color: var(--fg-muted);
+}
+
+.status[data-tone="ok"] {
+  color: var(--status-ok);
+}
+
+.status[data-tone="error"] {
+  color: var(--status-err);
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background-color: var(--border-default);
+  border-radius: 20px;
+  transition: background-color 0.15s ease;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  transition: transform 0.15s ease;
+}
+
+.switch input:checked + .slider {
+  background-color: var(--toggle-active);
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(16px);
+}
