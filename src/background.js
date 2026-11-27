@@ -654,7 +654,7 @@ function finalizeAccumulator(accumulator) {
   }
 
   const topLanguages = Object.entries(accumulator.totals)
-    .map(([name, info]) => ({ name, color, count: info.count }))
+    .map(([name, info]) => ({ name, color: info.color, count: info.count }))
     .sort((a, b) => b.count - a.count)
     .slice(0, 6);
 
