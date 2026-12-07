@@ -1,3 +1,9 @@
+import { ext } from "../shared/ext.js";
+
+const REQUIRED_ORIGINS = ["https://github.com/*", "https://api.github.com/*"];
+
+const permissionCard = document.getElementById("permissionCard");
+const grantPermissionBtn = document.getElementById("grantPermissionBtn");
 const modeToggle = document.getElementById("modeToggle");
 const splitToggle = document.getElementById("splitToggle");
 const extendedToggle = document.getElementById("extendedToggle");
@@ -13,7 +19,9 @@ initPopup();
  * Loads saved settings from storage and binds popup UI controls.
  */
 async function initPopup() {
-  const stored = await chrome.storage.local.get([
+  await checkHostPermissions();
+
+  const stored = await ext.storage.local.get([
     "colorModeEnabled",
     "splitMultiLang",
     "includeExtendedActivity",
@@ -24,21 +32,21 @@ async function initPopup() {
   if (modeToggle instanceof HTMLInputElement) {
     modeToggle.checked = Boolean(stored.colorModeEnabled);
     modeToggle.addEventListener("change", async () => {
-      await chrome.storage.local.set({ colorModeEnabled: modeToggle.checked });
+      await ext.storage.local.set({ colorModeEnabled: modeToggle.checked });
     });
   }
 
   if (splitToggle instanceof HTMLInputElement) {
     splitToggle.checked = stored.splitMultiLang !== false;
     splitToggle.addEventListener("change", async () => {
-      await chrome.storage.local.set({ splitMultiLang: splitToggle.checked });
+      await ext.storage.local.set({ splitMultiLang: splitToggle.checked });
     });
   }
 
   if (extendedToggle instanceof HTMLInputElement) {
     extendedToggle.checked = Boolean(stored.includeExtendedActivity);
     extendedToggle.addEventListener("change", async () => {
-      await chrome.storage.local.set({ includeExtendedActivity: extendedToggle.checked });
+      await ext.storage.local.set({ includeExtendedActivity: extendedToggle.checked });
     });
   }
 
@@ -50,9 +58,49 @@ async function initPopup() {
     setTokenStatus("No token set · using anonymous REST API (60 req/hr)", "muted");
   }
 
+  grantPermissionBtn?.addEventListener("click", handleGrantPermission);
   saveTokenBtn?.addEventListener("click", handleSaveToken);
   clearTokenBtn?.addEventListener("click", handleClearToken);
   clearCacheBtn?.addEventListener("click", handleClearCache);
+}
+
+/**
+ * Checks whether required GitHub host permissions are currently granted.
+ */
+async function checkHostPermissions() {
+  if (!ext.permissions?.contains || !(permissionCard instanceof HTMLElement)) {
+    return;
+  }
+
+  try {
+    const granted = await ext.permissions.contains({ origins: REQUIRED_ORIGINS });
+    permissionCard.hidden = Boolean(granted);
+  } catch {
+    permissionCard.hidden = true;
+  }
+}
+
+/**
+ * Requests required GitHub host permissions in response to a user click.
+ */
+async function handleGrantPermission() {
+  if (!ext.permissions?.request || !(permissionCard instanceof HTMLElement)) {
+    return;
+  }
+
+  try {
+    const granted = await ext.permissions.request({ origins: REQUIRED_ORIGINS });
+    permissionCard.hidden = Boolean(granted);
+    setTokenStatus(
+      granted ? "GitHub access granted." : "Permission request was declined.",
+      granted ? "ok" : "error"
+    );
+  } catch (error) {
+    setTokenStatus(
+      error instanceof Error ? error.message : "Unable to request host permissions.",
+      "error"
+    );
+  }
 }
 
 /**
@@ -72,7 +120,7 @@ async function handleSaveToken() {
   saveTokenBtn.disabled = true;
   setTokenStatus("Verifying token with GitHub...", "muted");
 
-  const validation = await chrome.runtime.sendMessage({
+  const validation = await ext.runtime.sendMessage({
     type: "VALIDATE_TOKEN",
     token: candidate
   });
@@ -84,7 +132,7 @@ async function handleSaveToken() {
     return;
   }
 
-  await chrome.storage.local.set({
+  await ext.storage.local.set({
     githubToken: candidate,
     githubLogin: validation.login || ""
   });
@@ -100,7 +148,7 @@ async function handleClearToken() {
   if (tokenInput instanceof HTMLInputElement) {
     tokenInput.value = "";
   }
-  await chrome.storage.local.remove(["githubToken", "githubLogin"]);
+  await ext.storage.local.remove(["githubToken", "githubLogin"]);
   setTokenStatus("Token removed · using anonymous REST API", "muted");
 }
 
@@ -112,7 +160,7 @@ async function handleClearCache() {
     return;
   }
   clearCacheBtn.disabled = true;
-  const response = await chrome.runtime.sendMessage({ type: "CLEAR_CACHE" });
+  const response = await ext.runtime.sendMessage({ type: "CLEAR_CACHE" });
   clearCacheBtn.disabled = false;
 
   const count = response?.removedCount ?? 0;

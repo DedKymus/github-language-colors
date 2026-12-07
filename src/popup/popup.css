@@ -86,6 +86,14 @@ body {
   padding: 10px;
 }
 
+.permission-card[hidden] {
+  display: none;
+}
+
+.permission-card {
+  border-color: var(--toggle-active);
+}
+
 .stack-list {
   display: flex;
   flex-direction: column;

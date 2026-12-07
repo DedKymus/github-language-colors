@@ -2,9 +2,14 @@
   "name": "github-language-colors",
   "version": "1.0.0",
   "description": "Browser extension that paints GitHub contribution calendar squares using programming language colors.",
+  "author": "DedKymus",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "private": true,
   "scripts": {
-    "check": "node --check src/colors.js && node --check src/background.js && node --check src/content.js && node --check src/popup.js"
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/build.mjs all",
+    "build:chrome": "node scripts/build.mjs chrome",
+    "build:firefox": "node scripts/build.mjs firefox"
   }
 }

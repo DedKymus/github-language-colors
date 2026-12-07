@@ -7,14 +7,29 @@
     "storage"
   ],
   "host_permissions": [
+    "https://github.com/*",
     "https://api.github.com/*"
   ],
   "background": {
-    "service_worker": "src/background.js",
+    "service_worker": "src/background/index.js",
+    "scripts": [
+      "src/background/index.js"
+    ],
     "type": "module"
   },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "github-language-colors@dedkymus.dev",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
   "action": {
-    "default_popup": "src/popup.html",
+    "default_popup": "src/popup/popup.html",
     "default_title": "GitHub Language Colors"
   },
   "content_scripts": [
@@ -23,10 +38,15 @@
         "https://github.com/*"
       ],
       "css": [
-        "src/content.css"
+        "src/content/content.css"
       ],
       "js": [
-        "src/content.js"
+        "src/content/state.js",
+        "src/content/color-utils.js",
+        "src/content/calendar-dom.js",
+        "src/content/painter.js",
+        "src/content/toolbar.js",
+        "src/content/index.js"
       ],
       "run_at": "document_idle"
     }
