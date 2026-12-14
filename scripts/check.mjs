@@ -48,6 +48,12 @@ function verifyManifestFiles(manifest) {
   if (manifest.action?.default_popup) {
     referenced.push(manifest.action.default_popup);
   }
+  if (manifest.icons && typeof manifest.icons === "object") {
+    referenced.push(...Object.values(manifest.icons));
+  }
+  if (manifest.action?.default_icon && typeof manifest.action.default_icon === "object") {
+    referenced.push(...Object.values(manifest.action.default_icon));
+  }
   if (Array.isArray(manifest.content_scripts)) {
     for (const entry of manifest.content_scripts) {
       if (Array.isArray(entry.css)) {

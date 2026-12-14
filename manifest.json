@@ -3,6 +3,11 @@
   "name": "GitHub Language Colors",
   "version": "1.0.0",
   "description": "Paints GitHub contribution calendar squares using the programming language colors of daily commits.",
+  "icons": {
+    "16": "src/icons/icon-16.png",
+    "48": "src/icons/icon-48.png",
+    "128": "src/icons/icon-128.png"
+  },
   "permissions": [
     "storage"
   ],
@@ -30,7 +35,12 @@
   },
   "action": {
     "default_popup": "src/popup/popup.html",
-    "default_title": "GitHub Language Colors"
+    "default_title": "GitHub Language Colors",
+    "default_icon": {
+      "16": "src/icons/icon-16.png",
+      "48": "src/icons/icon-48.png",
+      "128": "src/icons/icon-128.png"
+    }
   },
   "content_scripts": [
     {
