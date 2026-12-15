@@ -35,7 +35,7 @@ function paintCalendarCells(cells) {
 
     if (hasSecondLanguage) {
       const secondaryColor = shadeHexColor(baseBgRgb, dayEntry.breakdown[1].color, weight);
-      cell.style.backgroundColor = primaryColor;
+      cell.style.backgroundColor = "transparent";
       cell.style.backgroundImage = `linear-gradient(135deg, ${primaryColor} 0%, ${primaryColor} 48%, ${secondaryColor} 52%, ${secondaryColor} 100%)`;
     } else {
       cell.style.removeProperty("background-image");

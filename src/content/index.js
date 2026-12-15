@@ -40,13 +40,18 @@ async function init() {
     }
   });
 
-  document.addEventListener("turbo:load", () => {
-    scheduleSync();
-  });
+  for (const eventName of ["turbo:load", "turbo:render", "turbo:frame-load"]) {
+    document.addEventListener(eventName, () => {
+      scheduleSync();
+    });
+  }
 
   const observer = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
-      if (mutation.target instanceof Element && mutation.target.closest(`#${TOOLBAR_ID}`)) {
+      if (
+        mutation.target instanceof Element &&
+        (mutation.target.closest(`#${TOOLBAR_ID}`) || mutation.target.closest("tool-tip"))
+      ) {
         continue;
       }
       if (mutation.addedNodes.length > 0) {
@@ -56,8 +61,8 @@ async function init() {
     }
   });
 
-  if (document.body) {
-    observer.observe(document.body, { childList: true, subtree: true });
+  if (document.documentElement) {
+    observer.observe(document.documentElement, { childList: true, subtree: true });
   }
 
   syncCalendar(false);

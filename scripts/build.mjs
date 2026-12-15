@@ -1,6 +1,7 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createZipFromDirectory } from "./zip.mjs";
 
 const CURRENT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(CURRENT_DIR, "..");
@@ -13,7 +14,7 @@ const VALID_TARGETS = ["chrome", "firefox"];
 main();
 
 /**
- * Parses CLI target arguments and builds extension packages into `dist/`.
+ * Parses CLI target arguments and builds extension directories and `.zip` archives into `dist/`.
  */
 function main() {
   const arg = (process.argv[2] || "all").toLowerCase();
@@ -34,13 +35,16 @@ function main() {
 }
 
 /**
- * Emits a clean browser-specific extension directory under `dist/<target>`.
+ * Emits a clean browser-specific extension directory and `.zip` archive under `dist/`.
  * @param {"chrome" | "firefox"} target
  * @param {Record<string, any>} baseManifest
  */
 function buildTarget(target, baseManifest) {
   const outDir = path.join(DIST_DIR, target);
+  const zipPath = path.join(DIST_DIR, `github-language-colors-${target}.zip`);
+
   rmSync(outDir, { recursive: true, force: true });
+  rmSync(zipPath, { force: true });
   mkdirSync(outDir, { recursive: true });
 
   cpSync(SRC_DIR, path.join(outDir, "src"), { recursive: true });
@@ -52,7 +56,9 @@ function buildTarget(target, baseManifest) {
     "utf8"
   );
 
-  console.log(`Built ${target} package in dist/${target}`);
+  createZipFromDirectory(outDir, zipPath);
+
+  console.log(`Built ${target}: dist/${target} and dist/github-language-colors-${target}.zip`);
 }
 
 /**

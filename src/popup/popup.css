@@ -67,10 +67,10 @@ body {
 }
 
 .brand-swatch {
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
-  background: conic-gradient(#3178c6 0deg 120deg, #f1e05a 120deg 240deg, #e34c26 240deg 360deg);
+  width: 18px;
+  height: 18px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .brand-title {
