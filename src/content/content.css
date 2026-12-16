@@ -1,4 +1,4 @@
-.ghlc-toolbar {
+#ghlc-calendar-toolbar.ghlc-toolbar {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -7,54 +7,58 @@
   vertical-align: middle;
 }
 
-.ghlc-toolbar[data-layout="float"] {
+#ghlc-calendar-toolbar.ghlc-toolbar[data-layout="float"] {
   float: right;
   margin-left: 8px;
   margin-right: 12px;
   margin-top: -2px;
 }
 
-.ghlc-toolbar[data-layout="flex"] {
+#ghlc-calendar-toolbar.ghlc-toolbar[data-layout="flex"] {
   margin-left: auto;
   margin-right: 8px;
 }
 
-.ghlc-toolbar[data-layout="block"] {
+#ghlc-calendar-toolbar.ghlc-toolbar[data-layout="block"] {
   display: flex;
   justify-content: flex-end;
   margin-bottom: 8px;
 }
 
-.ghlc-controls {
+#ghlc-calendar-toolbar .ghlc-controls {
   display: inline-flex;
   align-items: center;
   gap: 6px;
 }
 
-.ghlc-toggle-btn {
-  display: inline-flex;
+#ghlc-calendar-toolbar button.btn.ghlc-toggle-btn {
+  display: inline-flex !important;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 6px;
   padding: 3px 10px;
   font-size: 12px;
   line-height: 20px;
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
   user-select: none;
 }
 
-.ghlc-toggle-btn[aria-pressed="true"] {
+#ghlc-calendar-toolbar button.btn.ghlc-toggle-btn[aria-pressed="true"] {
   border-color: var(--fgColor-accent, #2f81f7);
 }
 
-.ghlc-swatch-icon {
-  display: block;
+#ghlc-calendar-toolbar .ghlc-swatch-icon {
+  display: inline-block;
   width: 14px;
   height: 14px;
+  vertical-align: middle;
   flex-shrink: 0;
 }
 
-.ghlc-refresh-btn {
+#ghlc-calendar-toolbar button.btn.ghlc-refresh-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -64,25 +68,25 @@
   cursor: pointer;
 }
 
-.ghlc-refresh-btn[hidden] {
-  display: none;
+#ghlc-calendar-toolbar button.btn.ghlc-refresh-btn[hidden] {
+  display: none !important;
 }
 
-.ghlc-status {
+#ghlc-calendar-toolbar .ghlc-status {
   color: var(--fgColor-muted, var(--color-fg-muted, #656d76));
   font-size: 11px;
   white-space: nowrap;
 }
 
-.ghlc-status:empty {
+#ghlc-calendar-toolbar .ghlc-status:empty {
   display: none;
 }
 
-.ghlc-status[data-tone="warning"] {
+#ghlc-calendar-toolbar .ghlc-status[data-tone="warning"] {
   color: var(--fgColor-attention, var(--color-attention-fg, #d29922));
 }
 
-.ghlc-status[data-tone="error"] {
+#ghlc-calendar-toolbar .ghlc-status[data-tone="error"] {
   color: var(--fgColor-danger, var(--color-danger-fg, #f85149));
 }
 

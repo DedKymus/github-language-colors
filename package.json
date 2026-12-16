@@ -1,6 +1,6 @@
 {
   "name": "github-language-colors",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Browser extension that paints GitHub contribution calendar squares using programming language colors.",
   "author": "DedKymus",
   "license": "PolyForm-Noncommercial-1.0.0",
